@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background:#eef2f7;
+}
+
+/* LAYOUT */
+.wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    background:#f4f7fb;
+    padding:25px 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:700;
+    color:#02007a;
+    margin-bottom:30px;
+}
+
+.menu a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    color:#6b7280;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.menu a:hover{
+    background:#e7ecf7;
+    color:#02007a;
+}
+
+/* PRO CARD */
+/* ===== PRODUCT CARD SAME SIZE ===== */
+
+.bg-white.rounded-xl.shadow-sm {
+    width: 100%;
+    max-width: 1150px;   /* SAME WIDTH */
+    margin: 0 auto;
+    background: #e6ebf2;
+    padding: 24px;
+    border-radius: 14px;
+}
+
+/* TABLE FIXED LAYOUT */
+table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* HEADER */
+table thead th {
+    font-size: 13px;
+    color: #6b7280;
+    padding-bottom: 14px;
+}
+
+/* ROW SAME HEIGHT */
+table tbody tr {
+    height: 64px;
+}
+
+/* TD ALIGNMENT */
+table td,
+table th {
+    padding: 10px 8px;
+    vertical-align: middle;
+}
+
+/* PRODUCT IMAGE SAME SIZE */
+table tbody td:first-child div,
+table tbody td:first-child img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+}
+
+/* NAME COLUMN WIDTH */
+table td:nth-child(2) {
+    width: 260px;
+    font-weight: 500;
+}
+
+/* PRICE */
+table td:nth-child(3) {
+    font-weight: 700;
+}
+
+/* WISHLIST ICON */
+.fa-heart {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* HOVER SAME AS IMAGE */
+table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+
+.product-img{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.heart{
+    color:red;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .sidebar{
+        display:none;
+    }
+}
+
+</style>
+<body class="bg-gray-100 font-sans">
+
+    <div class="flex min-h-screen">
+        <div class="w-64 bg-white border-r p-6">
+            <h1 class="text-2xl font-bold text-blue-900 mb-10 flex items-center">
+                <span class="mr-2">O</span> ADMIN.
+            </h1>
+            <nav class="space-y-4 text-gray-500">
+                <a href="#" class="flex items-center space-x-3 hover:text-blue-600"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+                <a href="#" class="flex items-center space-x-3 hover:text-blue-600"><i class="fas fa-address-book"></i> <span>Contact list</span></a>
+                <a href="#" class="flex items-center space-x-3 hover:text-blue-600"><i class="fas fa-sms"></i> <span>SMS sender</span></a>
+                <a href="#" class="flex items-center space-x-3 hover:text-blue-600"><i class="fas fa-file-alt"></i> <span>Web pages</span></a>
+                <a href="#" class="flex items-center space-x-3 hover:text-blue-600"><i class="fas fa-image"></i> <span>Gallery</span></a>
+                <a href="#" class="flex items-center space-x-3 hover:text-blue-600"><i class="fas fa-cog"></i> <span>Setting</span></a>
+            </nav>
+
+            <div class="mt-20 bg-blue-900 text-white p-4 rounded-xl relative overflow-hidden text-center">
+                <p class="text-sm">Go Pro Account</p>
+                <h3 class="text-xl font-bold">Save 25%</h3>
+                <button class="mt-2 bg-yellow-400 text-blue-900 px-4 py-1 rounded text-sm font-bold">Upgrade</button>
+            </div>
+        </div>
+
+        <div class="flex-1 p-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold text-blue-900">Hello Dear, 0398765432 👋</h2>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 bg-blue-900 text-white rounded-full"><i class="fas fa-search"></i></button>
+                    <button class="p-2 bg-blue-900 text-white rounded-full"><i class="fas fa-bell"></i></button>
+                </div>
+            </div>
+
+            <div class="bg-gray-200 p-4 rounded-xl flex items-center space-x-4 mb-6">
+              <input id="searchInput" type="text" placeholder="Search Item..."
+                class="px-4 py-2 rounded-lg w-1/4 border-none outline-none">
+                <button class="bg-blue-900 text-white px-6 py-2 rounded-lg flex items-center space-x-2">
+                    <i class="fas fa-th-list"></i> <span>Categories</span>
+                </button>
+                <button class="bg-blue-900 text-white px-6 py-2 rounded-lg flex items-center space-x-2">
+                    <i class="fas fa-dollar-sign"></i> <span>Price</span>
+                </button>
+                <button class="bg-blue-900 text-white px-6 py-2 rounded-lg flex items-center space-x-2">
+                    <i class="fas fa-sort-amount-down"></i> <span>Sort</span>
+                </button>
+                <div class="ml-auto text-blue-900 text-2xl relative">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="absolute -top-2 -right-2 bg-blue-900 text-white text-xs rounded-full px-1">0</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden p-6">
+                <h3 class="text-xl font-bold mb-1">New Products Available</h3>
+                <p class="text-gray-400 text-sm mb-6">Latest Products, you can view details of each item.</p>
+
+                <table class="w-full text-left">
+                    <thead class="text-gray-400 text-sm border-b">
+                        <tr>
+                            <th class="pb-3">Product</th>
+                            <th class="pb-3">Name</th>
+                            <th class="pb-3">Price</th>
+                            <th class="pb-3">Warranty</th>
+                            <th class="pb-3">Ratings</th>
+                            <th class="pb-3">Category</th>
+                            <th class="pb-3">Stock</th>
+                            <th class="pb-3">Wish List</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm text-gray-700">
+                        <tr class="border-b hover:bg-gray-50 transition">
+                            <td class="py-4"><div class="w-10 h-10 bg-gray-100 rounded-full"></div></td>
+                            <td>Essence Mascara Lash Princess</td>
+                            <td class="font-bold">$ 9.99</td>
+                            <td>1 week warranty</td>
+                            <td>⭐ 2.56</td>
+                            <td>beauty</td>
+                            <td>99</td>
+                            <td><i class="far fa-heart text-red-500"></i></td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="./dashboard.js"></script>
+
+</body>
+</html>
